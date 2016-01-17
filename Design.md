@@ -40,4 +40,16 @@ An answer represents a particular instance of asking a question. An answer shall
 
 ## Access Token
 
-An access token is an arbitrary string. It permits the app to access the webservice for a particular user account.
+An access token is an arbitrary string. It permits the app to access the webservice for a particular user account. An authentication token may be bound to a user account or it may be unbound. When it is unbound, it may be used with PIN requests. When bound, it may be used for listing and updating questions.
+
+## PIN
+
+A PIN is used to bind an access token. To start this workflow, the client will send a PIN request without supplying an authentication token. The server will respond with the PIN that should be displayed to the client and the Access Token to be used in the next request and a flag indicating whether or not the Access Token has successfully been bound. The client shall subsequently send requests to the server to see if the binding succeeds.
+
+Initial request for PIN and responses to inquiries about PIN shall return something like the following:
+
+    {
+        "pin": "aRu68W",
+        "access_token": "some base64 encoded thing",
+        "bound": false
+    }
