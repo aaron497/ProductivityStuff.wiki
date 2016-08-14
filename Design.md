@@ -102,6 +102,50 @@ The definition will specify the initial value which must be within the specified
         "max": «maximum or undefined»
     }
 
+## Condition
+
+A list of Conditions controls what question the user navigates to next after answering a question.
+Each Condition will specify an lvalue source, an operator, an rvalue literal, and a question identifier.
+If the question identifier is omitted, the condition is considered to be ANDed with the subsequent condition.
+The format for a condition is:
+
+    {
+        "lvalue_source": "«lvalue_source»",
+        "operator": "«operator»",
+        "rvalue": «integer literal»,
+        "next_question": «null if this should be ANDed with the subsequent condition or a question_id string»
+    }
+
+The `«lvalue_source»` is a string with the following values:
+
+* `"answer"`: The integer result of the question whose conditions are being evaluated
+* `"time-of-day"`: The current time of day as an integer calculated from multiplying the current hour by 100 and adding the current minutes component.
+
+The `"operator"` is a string with one of the following values controlling the success of the condition:
+
+* `"<"`: successful if the lvalue is less than the rvalue.
+* `"="`: successful if the lvalue and rvalue are equal.
+* `">"`: successful if the lvalue is greater than the rvalue.
+
+The `"next_question"` shall be a Question identifier or `null`.
+If not `null`, success means the referenced question should be launched.
+If `null`, success means the immediately following condition should be evaluated next and failure means the the condition after the next condition with a non-`null` Question identifier should be evaluated.
+
+Given a list of conditions, boolean logic can be achieved.
+Consider the following example:
+
+    [
+        {"lvalue_source": "answer", "operator": "=", "rvalue": 0, next_question: null},
+        {"lvalue_source": "time-of-day", "operator": ">", "rvalue": 699, next_question: null},
+        {"lvalue_source": "time-of-day", "operator": "<", "rvalue": 800, next_question: "q02"},
+        {"lvalue_source": "answer", "operator": "=", "rvalue": 1, next_question: "q04"}
+    ]
+
+The conditions are evaluated in order.
+Given an answer of 1, the first condition would fail and `null` would indicate that all the `"time-of-day"` conditions should be skipped ultimately causing `"q04"` to be selected as the next Question.
+Given an answer of 0 and time of day of 900, the first two conditions would succeed but the third and fourth ones would fail causing no question to be selected as the next Question.
+Given an answer of 0 and time of day of 700, the first three conditions would succeed and cause `"q04"` to be selected as the next Question.
+
 ## Answer
 
 Each entry in the log is an Answer.
