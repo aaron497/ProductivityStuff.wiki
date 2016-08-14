@@ -21,9 +21,9 @@ Event types are quite varied as they are specialized to the mechanism that gener
 The structure for an event is:
 
     {
-        "type": «event_type»,
+        "type": "«event_type»",
         "definition": «definition passed to the definition handler for event_type»,
-        "question": «question_id»
+        "question": "«question_id»"
     }
 
 ### Schedule Event
@@ -48,20 +48,43 @@ The options after built-in options of that menu will be built by finding all of 
 
 ## Question
 
-The app may ask the user questions at certain times. The app will keep track of a backlog of questions which the user needs to answer. To automatically manage this backlog, questions will have expiry times and scheduled ask times set by the webservice. If a question expires before it is answered, that will be recorded and eventually reported back to the webservice as a “null” answer.
-
-As part of sync data, the webservice will respond with a list of questions to ask for some requested future time span. The JSON provided by the webservice for defining a single question would probably look like:
+Questions exist in a Question Graph which is simply a list of all Questions.
+Each Question will have an identifier, a text body, a type, a type-specific definition, and a list of Conditions.
+Each type-specific definition will define how a question’s integer result value is calculated.
 
     {
+        "id": "«question identifier»",
+        "type": "«type»",
         "text": "Are you feeling blue?",
-        "type": "boolean",
-        "schedule": [
-            {
-                "ask": "2000-01-01T12:00:00Z",
-                "expire": "2000-01-01T12:00:00Z",
-                "answer_id": "safd"
-            }
-        ]
+        "conditions": [
+            «condition»,
+            …
+        ],
+        "definition": «type-specific definition»
+    }
+
+### Choices Question
+
+A choices question represents a multiple choice question.
+It is represented by an array of strings where each string is a response.
+The index of the response is used as the integer result value.
+
+    [
+        "«response text with result 0»",
+        "«response text with result 1»",
+        …
+    ]
+
+### Number Question
+
+A number question permits the user to freely enter an integer which is used as the result value.
+The definition may indicate an optional minimum value and it may indicate an optional maximum value.
+The definition will specify the initial value which must be within the specified range.
+
+    {
+        "value": «initial value»,
+        "min": «minimum or undefined»,
+        "max": «maximum or undefined»
     }
 
 ## Answer
