@@ -104,12 +104,14 @@ The definition will specify the initial value which must be within the specified
 
 ## Answer
 
-An answer represents a particular instance of asking a question. An answer shall store as text the answer given by the user (or null if it expired) and the time the user provided the answer (or when it expired). An answer might be represented in JavaScript like the following:
+Each entry in the log is an Answer.
+An Answer is generated when the user answers a particular question.
+It records the question, the time of the response, and the integer value of the response.
 
     {
-        "answer_id": "safd",
-        "text": "0",
-        "when": "2016-01-10T21:42:00.00Z"
+        "question_id": "«question identifier»",
+        "answer": «integer response»,
+        "when": "«RFC3339 date-time»"
     }
 
 ## Access Token
