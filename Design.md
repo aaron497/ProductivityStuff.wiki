@@ -150,12 +150,13 @@ Given an answer of 0 and time of day of 700, the first three conditions would su
 
 Each entry in the log is an Answer.
 An Answer is generated when the user answers a particular question.
-It records the question, the time of the response, and the integer value of the response.
+It records the question, the time the question was asked, the time of the response, and the integer value of the response.
 
     {
         "question_id": "«question identifier»",
         "answer": «integer response»,
-        "when": "«RFC3339 date-time»"
+        "time_asked": "«rfc3339 date-time»",
+        "time_answered": "«RFC3339 date-time»"
     }
 
 ## Access Token
