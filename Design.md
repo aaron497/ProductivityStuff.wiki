@@ -67,13 +67,21 @@ Each type-specific definition will define how a question’s integer result valu
 
 A choices question represents a multiple choice question.
 It is represented by an array of strings where each string is a response.
-The index of the response is used as the integer result value.
+The array order is the display order (this may change/be made dynamic in the future).
+The index of the response is used as the integer result value (to make server side data versioning easier).
 
-    [
-        "«response text with result 0»",
-        "«response text with result 1»",
-        …
-    ]
+    {
+        "text": [
+            "«response text for value[0]»",
+            "«response text for value[1]»",
+            …
+        ],
+        "value": [
+            «integer result value for text[0]»,
+            «integer result value for text[1]»,
+            …
+        ]
+    }
 
 ### Number Question
 
