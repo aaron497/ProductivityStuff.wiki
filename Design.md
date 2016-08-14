@@ -16,7 +16,9 @@ The app shall upload Answers to the server when possible.
 
 ## Event
 
-An Event specifies that a particular Question should be launched.
+An Event controls the lifecycle of Question asking.
+When an Event starts, the Question is shown as active within the app and, if launch is specified, the Question is launched.
+When an Event stops, the Question is moved to the backlog where it will eventually expire within the app if it is still unanswered.
 Event types are quite varied as they are specialized to the mechanism that generates them.
 The structure for an event is:
 
