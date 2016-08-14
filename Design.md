@@ -25,7 +25,8 @@ The structure for an event is:
     {
         "type": "«event_type»",
         "definition": «definition passed to the definition handler for event_type»,
-        "question": "«question_id»"
+        "question": "«question_id»",
+        "launch": «boolean»
     }
 
 ### Schedule Event
@@ -35,8 +36,7 @@ A Schedule Event shall have the type `"schedule"` and the following `"definition
     [
         {
             "start": "RFC3339 date-time",
-            "repeat": «integer number of repeats»,
-            "interval": «floating point number of seconds»
+            "duration": «floating point number of seconds»
         }
         …
     ]
@@ -47,6 +47,7 @@ A Launch Event shall have the type `"launch"`.
 The `"definition"` structure will be ignored.
 When the user launches the app directly, a menu will appear.
 The options after built-in options of that menu will be built by finding all of the outgoing edges from all questions referred to by all Launch Events.
+The Launch event is special because it will never “start” or “stop” and thus will never be eligible for getting backlogged.
 
 ### Menu-Configured Interval Event
 
@@ -54,6 +55,7 @@ This event type will be `"interval"`.
 There may only be one of this event.
 In the menu there will be an option to turn on/off and specify an interval to be asked a particular question.
 This event specifies the question node that should be launched when the interval is reached if the menu option is enabled.
+The event shall “start” when the beginning of an interval as calculated from 00:00 is reached and “stop” when the next one starts.
 
 ## Question
 
