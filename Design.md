@@ -1,16 +1,52 @@
+# Goal
+
+The purpose of this app is to enable the user to flexibly collect data at intervals or in response to events.
+The collected data is a response to a series of questions where each answer determines the next asked question (or that the list of questions is done)—i.e., it’ll be [a question flowchart](http://xkcd.com/1688/).
+
 # Concepts
 
-Need to show the user cards occasionally at some sort of set intervals magically. A card may ask a question or suggest an activity change.
+The app will associate with a particular webservice user account.
+If the app is not associated with an account, it will follow a workflow to get an Access Token.
 
-## Activity
+The app will download a Question Graph and Event List.
+The Event List will be evaluated and any necessary hooks will be configured.
+When an Event happens, the Question it points to will be launched.
 
-This is going to be unsupported in the first iteration.
+The app shall upload Answers to the server when possible.
 
-An activity is something the user is doing. The user may only be doing one activity at once. The web service may declare times when the user should be prompted about what activity to perform next.
+## Event
+
+An Event specifies that a particular Question should be launched.
+Event types are quite varied as they are specialized to the mechanism that generates them.
+The structure for an event is:
+
+    {
+        "type": «event_type»,
+        "definition": «definition passed to the definition handler for event_type»,
+        "question": «question_id»
+    }
+
+### Schedule Event
+
+A Schedule Event shall have the type `"schedule"` and the following `"definition"` structure:
+
+    [
+        {
+            "start": "RFC3339 date-time",
+            "repeat": «integer number of repeats»,
+            "interval": «floating point number of seconds»
+        }
+        …
+    ]
+
+### Launch Event
+
+A Launch Event shall have the type `"launch"`.
+The `"definition"` structure will be ignored.
+When the user launches the app directly, a menu will appear.
+The options after built-in options of that menu will be built by finding all of the outgoing edges from all questions referred to by all Launch Events.
 
 ## Question
-
-The webservice has the concept of “goals”. Goals generate questions. Questions generate answers (see next concept).
 
 The app may ask the user questions at certain times. The app will keep track of a backlog of questions which the user needs to answer. To automatically manage this backlog, questions will have expiry times and scheduled ask times set by the webservice. If a question expires before it is answered, that will be recorded and eventually reported back to the webservice as a “null” answer.
 
