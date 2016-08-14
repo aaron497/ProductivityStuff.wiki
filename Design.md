@@ -46,6 +46,13 @@ The `"definition"` structure will be ignored.
 When the user launches the app directly, a menu will appear.
 The options after built-in options of that menu will be built by finding all of the outgoing edges from all questions referred to by all Launch Events.
 
+### Menu-Configured Interval Event
+
+This event type will be `"interval"`.
+There may only be one of this event.
+In the menu there will be an option to turn on/off and specify an interval to be asked a particular question.
+This event specifies the question node that should be launched when the interval is reached if the menu option is enabled.
+
 ## Question
 
 Questions exist in a Question Graph which is simply a list of all Questions.
