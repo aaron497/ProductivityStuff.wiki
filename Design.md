@@ -14,6 +14,18 @@ When an Event happens, the Question it points to will be launched.
 
 The app shall upload Answers to the server when possible.
 
+## Data
+
+The entirety of everything shall be composed into a single JSON object with the following structure:
+
+    {
+        "events": [
+            «event»,
+            …
+        ],
+        "questions": «question graph»
+    }
+
 ## Event
 
 An Event controls the lifecycle of Question asking.
@@ -57,6 +69,17 @@ In the menu there will be an option to turn on/off and specify an interval to be
 This event specifies the question node that should be launched when the interval is reached if the menu option is enabled.
 The event shall “start” when the beginning of an interval as calculated from 00:00 is reached and “stop” when the next one starts.
 
+## Question Graph
+
+A question graph consists of a collection of uniquely identified questions.
+It is represented as a plain object/dictionary:
+
+    {
+        "«question_id»": «question»,
+        "«question_id»": «question»,
+        …
+    }
+
 ## Question
 
 Questions exist in a Question Graph which is simply a list of all Questions.
@@ -64,7 +87,6 @@ Each Question will have an identifier, a text body, a type, a type-specific defi
 Each type-specific definition will define how a question’s integer result value is calculated.
 
     {
-        "id": "«question identifier»",
         "type": "«type»",
         "text": "Are you feeling blue?",
         "conditions": [
