@@ -53,7 +53,8 @@ A Schedule Event shall have the type `"schedule"` and the following `"definition
         …
     ]
 
-### Launch Event
+### [DEPRECATED] Launch Event
+** This application is now relying on notification quick action buttons to receive input from the user removing the need for a separate application on the watch.
 
 A Launch Event shall have the type `"launch"`.
 The `"definition"` structure will be ignored.
