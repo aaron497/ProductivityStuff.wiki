@@ -21,7 +21,13 @@ Interfaces are identified by combining a unique identifier with the type signatu
 Including the type signature ensures that an interface can never change without gaining a new identity.
 This should make it impossible for a package to be broken by a referenced interface being updated.
 Interfaces will be user-creatable and shared via the community.
+The community owners of the interface can give it a human-friendly name and describe the intended semantics of the interface.
 
 ## Package
 
-Each package has a bank of inputs and outputs which each adhere to interfaces.
+Each package has a bank of inputs, outputs, event handlers, and events.
+Each input, output, event handler, and event can be mapped to 0 or more interface sources or destinations.
+Each package also has temporal state.
+
+Within each package, each event handler must be mapped to an executable graph visualized as blocks.
+
