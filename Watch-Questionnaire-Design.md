@@ -1,3 +1,5 @@
+This is no longer the “node network” thing which Aaron talks about. That is now called the “general purpose graphically programmable event handling and action dispatching system”.
+
 # Goal
 
 The purpose of this app is to enable the user to flexibly collect data at intervals or in response to events.
