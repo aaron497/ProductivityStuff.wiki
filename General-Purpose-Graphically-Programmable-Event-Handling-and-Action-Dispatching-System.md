@@ -27,7 +27,8 @@ The community owners of the interface can give it a human-friendly name and desc
 
 Each package has a bank of inputs, outputs, event handlers, and events.
 Each input, output, event handler, and event can be mapped to 0 or more interface sources or destinations.
-Each package also has temporal state represented as variables.
+Output values will persist.
+Each package also has persistent state represented as variables.
 Within each package, each event handler may be associated with one block which will be executed in response to the event.
 During execution, blocks will be able to reference the values of the inputs and variables, write to outputs and variables, and trigger events.
 
@@ -38,5 +39,14 @@ Blocks exist in a graph representing control flow.
 There will be various built-in control flow blocks and built-in action blocks.
 Each block type will have ports for outgoing edges corresponding to the functionality of the block.
 Each outgoing edge on a block will connect to another block and permit the source block to execute the target block depending on logic in the block type.
-Each block will allow specification of typed input parameters which may refer to inputs, variables, and literals.
+Each block will allow specification of typed input parameters which may refer to literals or inputs or variables within the current package.
 
+### Block Types
+
+There will be some number of built-in block types.
+
+* if
+
+### Expressions
+
+For now, expressions
