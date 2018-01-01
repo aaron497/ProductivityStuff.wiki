@@ -28,7 +28,9 @@ The community owners of the interface can give it a human-friendly name and desc
 Each package has a bank of inputs, outputs, event handlers, and events.
 Each input, output, event handler, and event can be mapped to 0 or more interface sources or destinations.
 Output values will persist.
-Each package also has persistent state represented as variables.
+Each package also has variables which may be marked temporal or persistent.
+Persistent variables are intended to support packages making decisions based on past information.
+Temporal variables are intended to use as scratch for calculating values referred to multiple times by blocks.
 Within each package, each event handler may be associated with one block which will be executed in response to the event.
 During execution, blocks will be able to reference the values of the inputs and variables, write to outputs and variables, and trigger events.
 
@@ -49,4 +51,7 @@ There will be some number of built-in block types.
 
 ### Expressions
 
-For now, expressions
+For now, expressions are textual and executed by [expr-eval v3](https://github.com/silentmatt/expr-eval).
+To run an expression, there must be a mapping of variables and inputs to identifiers accessible within the expression.
+For now, each input and variable will be given an identifier-compatible name which is local to the package.
+Whenever the identifier is changed, the application will automatically update references to it maybe lol idk.
