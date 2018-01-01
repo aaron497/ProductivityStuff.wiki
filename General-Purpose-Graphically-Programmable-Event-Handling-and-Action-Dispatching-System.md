@@ -1,0 +1,27 @@
+The General Purpose Graphically Programmable Event Handling and Action Dispatching System (GPGPEHAADS) is intended to allow user customization of data processing in stuff.
+
+# Goals
+
+* User sharing: the language should support a user community where packages can be shared, included into the user’s system, and connected with each other.
+* Accessible: the graphical interface and typing aids should most importantly make it easy enough for the user to consume existing packages and get going with a functioning system. Creating new packages and further customizing things should be accessible by being graphical, though this is expected to be more challenging.
+* Customizable: the system has to be flexible enough to allow complicated logic to be created so that, with sufficient work, it can be made to accommodate a user’s needs.
+
+# Concepts
+
+The system at the top level is made up of packages and interfaces.
+
+## Interface
+
+An interface is a description of how to connect from one package to another package.
+It is directional, so the source and destination sides of the interface are identified and described distinctly.
+Each end of the interface specifies a set of typed inputs, outputs, and events which the implementer must have mapped to the interface.
+This allows one to easily represent a set of related inputs, outputs, and events as having a semantic meaning and participating in a protocol.
+
+Interfaces are identified by combining a unique identifier with the type signature of the required inputs, outputs, and events.
+Including the type signature ensures that an interface can never change without gaining a new identity.
+This should make it impossible for a package to be broken by a referenced interface being updated.
+Interfaces will be user-creatable and shared via the community.
+
+## Package
+
+Each package has a bank of inputs and outputs which each adhere to interfaces.
