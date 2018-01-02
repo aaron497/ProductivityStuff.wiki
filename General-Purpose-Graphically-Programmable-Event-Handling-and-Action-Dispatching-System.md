@@ -47,11 +47,20 @@ Each block will allow specification of typed input parameters which may refer to
 
 There will be some number of built-in block types.
 
-* if
+#### Control Flow
+
+* if: Executes “then” leg if the “condition” expression that evaluates to truthy and an “else” leg otherwise.
+* while: Executes the “body” leg while the “condition” expression evaluates to truthy.
+* sequence: Variable number of legs which execute in sequence (like a block in a procedural language).
+
+#### Actions
+
+* fire: Activates an event.
+* set: Writes to a variable or output.
 
 ### Expressions
 
 For now, expressions are textual and executed by [expr-eval v3](https://github.com/silentmatt/expr-eval).
 To run an expression, there must be a mapping of variables and inputs to identifiers accessible within the expression.
 For now, each input and variable will be given an identifier-compatible name which is local to the package.
-Whenever the identifier is changed, the application will automatically update references to it maybe lol idk.
+Whenever the identifier is changed, the application will automatically update references to it maybe.
